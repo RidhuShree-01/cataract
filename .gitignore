@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+backend/.env
+backend/cataractai.db
+backend/storage/
+/storage/
+model/*
+!model/.gitkeep
+dataset/*
+!dataset/README.md
+!dataset/manifest.csv.example

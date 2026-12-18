@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f9fc">
+    <title>CataractAI | Clinical workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main id="auth-screen" class="auth-screen min-h-screen">
+      <section class="auth-brand" aria-label="CataractAI introduction">
+        <a class="brand brand-light" href="#" aria-label="CataractAI home">
+          <span class="brand-mark"><i data-lucide="eye"></i></span>
+          <span>Cataract<span class="brand-accent">AI</span></span>
+        </a>
+        <div class="auth-message">
+          <span class="eyebrow">Clinical decision support</span>
+          <h1>Clearer insights.<br>More confident care.</h1>
+          <p>A secure workspace for ophthalmologists to review patient examinations and AI-assisted image analysis.</p>
+        </div>
+        <div class="auth-disclaimer">
+          <i data-lucide="shield-check"></i>
+          <span>For professional use. AI output is an aid to clinical assessment, not a diagnosis.</span>
+        </div>
+        <div class="auth-decoration decoration-one"></div>
+        <div class="auth-decoration decoration-two"></div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-mobile-brand brand">
+          <span class="brand-mark"><i data-lucide="eye"></i></span>
+          <span>Cataract<span class="brand-accent">AI</span></span>
+        </div>
+        <div class="auth-form-wrap">
+          <div class="auth-heading">
+            <span class="eyebrow">Doctor workspace</span>
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">Sign in to securely access your clinical workspace.</p>
+          </div>
+          <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <form id="auth-form" novalidate>
+            <label id="doctor-name-field" class="field hidden">
+              <span>Full name</span>
+              <div class="input-wrap">
+                <i data-lucide="user-round"></i>
+                <input id="doctor-name" name="name" autocomplete="name" placeholder="Dr. Jane Smith">
+              </div>
+            </label>
+            <label class="field">
+              <span>Email address</span>
+              <div class="input-wrap">
+                <i data-lucide="mail"></i>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="doctor@clinic.com" required>
+              </div>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <div class="input-wrap">
+                <i data-lucide="lock-keyhole"></i>
+                <input id="password" name="password" type="password" autocomplete="current-password" minlength="12" placeholder="At least 12 characters" required>
+                <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password"><i data-lucide="eye"></i></button>
+              </div>
+            </label>
+            <p id="auth-error" class="notice notice-error hidden" role="alert"></p>
+            <button id="auth-submit" class="button button-primary button-full" type="submit">
+              <span>Sign in securely</span><i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+          <p class="auth-footnote"><i data-lucide="lock-keyhole"></i> Patient data is not saved in this browser. Use HTTPS for any deployed system.</p>
+        </div>
+        <p class="auth-copyright">CataractAI <span id="copyright-year"></span> · Clinical decision support</p>
+      </section>
+    </main>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand sidebar-brand" href="#" data-view-link="dashboard">
+          <span class="brand-mark"><i data-lucide="eye"></i></span>
+          <span>Cataract<span class="brand-accent">AI</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-view-link="dashboard"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+          <button class="nav-link" type="button" data-view-link="patients"><i data-lucide="users-round"></i><span>Patients</span></button>
+          <button class="nav-link" type="button" data-view-link="examinations"><i data-lucide="clipboard-list"></i><span>Examinations</span></button>
+          <button class="nav-link" type="button" data-view-link="analyze"><i data-lucide="scan-eye"></i><span>Analyze image</span><span class="nav-new">AI</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-help">
+            <span class="help-icon"><i data-lucide="life-buoy"></i></span>
+            <div><strong>Need assistance?</strong><span>Contact your system administrator.</span></div>
+          </div>
+          <button class="doctor-profile" type="button" id="profile-button">
+            <span class="avatar" id="doctor-avatar">DR</span>
+            <span class="profile-copy"><strong id="doctor-display-name">Doctor</strong><small>Ophthalmologist</small></span>
+            <i data-lucide="ellipsis"></i>
+          </button>
+          <button class="signout-link" id="signout-button" type="button"><i data-lucide="log-out"></i> Sign out</button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button id="mobile-menu" class="icon-button mobile-menu" type="button" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="connection-status"><span class="status-dot"></span><span id="connection-label">API status unknown</span></span>
+            <button class="icon-button" id="top-signout" type="button" aria-label="Sign out"><i data-lucide="log-out"></i></button>
+          </div>
+        </header>
+
+        <div id="global-notice" class="global-notice hidden" role="status"></div>
+
+        <main class="content">
+          <section class="view active" id="view-dashboard" data-view="dashboard">
+            <div class="page-heading heading-with-action">
+              <div><span class="eyebrow">CLINICAL OVERVIEW</span><h1>Good day, <span id="greeting-name">Doctor</span></h1><p>Here is an overview of your examination activity.</p></div>
+              <button class="button button-primary" type="button" data-view-link="analyze"><i data-lucide="plus"></i> New analysis</button>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-blue"><i data-lucide="users-round"></i></span><span class="metric-caption">REGISTERED PATIENTS</span></div><div class="metric-value" id="metric-patients">—</div><div class="metric-foot">In your patient records</div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-teal"><i data-lucide="scan-eye"></i></span><span class="metric-caption">IMAGES ANALYZED</span></div><div class="metric-value" id="metric-examinations">—</div><div class="metric-foot">Recorded examinations</div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-green"><i data-lucide="circle-check"></i></span><span class="metric-caption">NORMAL RESULTS</span></div><div class="metric-value" id="metric-normal">—</div><div class="metric-foot">Based on saved model outputs</div></article>
+              <article class="metric-card"><div class="metric-top"><span class="metric-icon icon-amber"><i data-lucide="circle-alert"></i></span><span class="metric-caption">CATARACT SUSPECTED</span></div><div class="metric-value" id="metric-suspected">—</div><div class="metric-foot">Requires clinician review</div></article>
+            </div>
+            <div class="dashboard-grid">
+              <article class="panel activity-panel">
+                <div class="panel-heading"><div><h2>Examination activity</h2><p>Recorded examinations over the last 7 days</p></div><span class="panel-badge"><span class="status-dot"></span> From your records</span></div>
+                <div id="activity-chart" class="activity-chart"><div class="empty-chart"><i data-lucide="chart-no-axes-column-increasing"></i><span>Activity will appear when examinations are recorded.</span></div></div>
+              </article>
+              <article class="panel distribution-panel">
+                <div class="panel-heading"><div><h2>Result distribution</h2><p>Saved AI classifications</p></div></div>
+                <div id="result-distribution" class="distribution-content"><div class="empty-chart"><i data-lucide="chart-pie"></i><span>No saved results yet.</span></div></div>
+                <div class="legend"><span><i class="legend-dot legend-normal"></i>Normal</span><span><i class="legend-dot legend-suspected"></i>Cataract suspected</span></div>
+              </article>
+            </div>
+            <article class="panel recent-panel">
+              <div class="panel-heading"><div><h2>Recent examinations</h2><p>Your latest patient image analyses</p></div><button class="text-button" type="button" data-view-link="examinations">View all <i data-lucide="arrow-up-right"></i></button></div>
+              <div class="table-scroll"><table><thead><tr><th>PATIENT</th><th>PATIENT ID</th><th>DATE</th><th>MODEL RESULT</th><th></th></tr></thead><tbody id="recent-examinations"></tbody></table></div>
+              <div id="recent-empty" class="table-empty hidden"><span class="empty-icon"><i data-lucide="clipboard"></i></span><strong>No examinations recorded</strong><span>Once an analysis is saved, it will appear here.</span></div>
+            </article>
+            <p class="clinical-note"><i data-lucide="info"></i> AI outputs are decision-support information and must be interpreted by a qualified clinician.</p>
+          </section>
+
+          <section class="view" id="view-patients" data-view="patients">
+            <div class="page-heading heading-with-action"><div><span class="eyebrow">PATIENT RECORDS</span><h1>Patients</h1><p>Manage your patient records and examination history.</p></div><button class="button button-primary" id="add-patient-button" type="button"><i data-lucide="user-plus"></i> Add patient</button></div>
+            <article class="panel records-panel">
+              <div class="records-toolbar"><div><h2>Patient directory</h2><p id="patient-count-label">Patient records</p></div><label class="search-box"><i data-lucide="search"></i><input id="patient-search" type="search" placeholder="Search name or patient ID" aria-label="Search patients"></label></div>
+              <div class="table-scroll"><table><thead><tr><th>PATIENT</th><th>PATIENT ID</th><th>AGE</th><th>GENDER</th><th>RECORD</th></tr></thead><tbody id="patients-table"></tbody></table></div>
+              <div id="patients-empty" class="table-empty hidden"><span class="empty-icon"><i data-lucide="users-round"></i></span><strong>No patient records found</strong><span>Add a patient to get started, or change your search.</span></div>
+            </article>
+          </section>
+
+          <section class="view" id="view-examinations" data-view="examinations">
+            <div class="page-heading heading-with-action"><div><span class="eyebrow">CLINICAL RECORDS</span><h1>Examinations</h1><p>Review saved image analyses and download examination reports.</p></div><button class="button button-primary" type="button" data-view-link="analyze"><i data-lucide="plus"></i> New analysis</button></div>
+            <article class="panel records-panel">
+              <div class="records-toolbar"><div><h2>Examination history</h2><p>Only examinations saved by the connected service are shown.</p></div><label class="search-box"><i data-lucide="search"></i><input id="examination-search" type="search" placeholder="Search patient or ID" aria-label="Search examinations"></label></div>
+              <div class="table-scroll"><table><thead><tr><th>PATIENT</th><th>PATIENT ID</th><th>DATE</th><th>MODEL RESULT</th><th>CONFIDENCE</th><th>REPORT</th></tr></thead><tbody id="examinations-table"></tbody></table></div>
+              <div id="examinations-empty" class="table-empty hidden"><span class="empty-icon"><i data-lucide="clipboard-list"></i></span><strong>No examinations found</strong><span>Saved examinations will appear here.</span></div>
+            </article>
+          </section>
+
+          <section class="view" id="view-analyze" data-view="analyze">
+            <div class="page-heading"><span class="eyebrow">AI-ASSISTED REVIEW</span><h1>Analyze an eye image</h1><p>Submit an image for analysis by the configured, validated model.</p></div>
+            <div class="analysis-layout">
+              <article class="panel analysis-panel">
+                <form id="analysis-form">
+                  <label class="field"><span>Select patient <b class="required">*</b></span><select id="analysis-patient" required><option value="">Choose a patient record</option></select><small>Select an existing patient to associate this examination.</small></label>
+                  <div class="field"><span>Eye image <b class="required">*</b></span>
+                    <input id="image-input" class="visually-hidden" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-label="Choose an eye image">
+                    <div id="upload-dropzone" class="upload-dropzone" tabindex="0" role="button" aria-label="Choose or drop an eye image">
+                      <div id="upload-empty" class="upload-empty"><span class="upload-icon"><i data-lucide="cloud-upload"></i></span><strong>Drop an image here or <button id="browse-image" class="inline-link" type="button">browse files</button></strong><span>JPG, JPEG, or PNG · Maximum file size 10 MB</span></div>
+                      <div id="upload-preview" class="upload-preview hidden"><img id="image-preview" alt="Selected eye image preview"><div class="preview-meta"><strong id="image-name"></strong><span id="image-size"></span></div><button id="remove-image" class="icon-button remove-image" type="button" aria-label="Remove selected image"><i data-lucide="trash-2"></i></button></div>
+                    </div>
+                  </div>
+                  <label class="field"><span>Doctor's observations <span class="optional">(optional)</span></span><textarea id="doctor-observations" rows="4" maxlength="2000" placeholder="Add relevant clinical observations for this examination..."></textarea><small>Observations are stored with the examination record.</small></label>
+                  <div id="analysis-error" class="notice notice-error hidden" role="alert"></div>
+                  <div class="model-callout"><span><i data-lucide="shield-alert"></i></span><p><strong>No results are estimated or simulated.</strong> The result shown after submission must come from the connected inference service and its loaded model.</p></div>
+                  <button class="button button-primary button-full" id="analyze-button" type="submit"><i data-lucide="scan-eye"></i><span>Analyze image</span></button>
+                  <p class="form-legal">AI classification is not a diagnosis. Review all outputs in the context of a full clinical examination.</p>
+                </form>
+              </article>
+              <aside class="analysis-aside">
+                <article class="panel process-panel"><span class="aside-icon"><i data-lucide="workflow"></i></span><h2>How analysis works</h2><ol><li><span>1</span><div><strong>Image validation</strong><small>Accepted format and image dimensions are checked.</small></div></li><li><span>2</span><div><strong>Model inference</strong><small>The configured, trained model processes the image.</small></div></li><li><span>3</span><div><strong>Clinical review</strong><small>Review the model output; it does not replace clinical judgment.</small></div></li></ol></article>
+                <article class="safety-card"><i data-lucide="heart-pulse"></i><div><strong>Clinical safety</strong><p>Severity is shown only when supported by the model service. No severity estimate is generated by this interface.</p></div></article>
+              </aside>
+            </div>
+            <article id="analysis-result" class="panel result-panel hidden" aria-live="polite"></article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="patient-dialog" class="modal">
+      <div class="modal-heading"><div><span class="eyebrow">PATIENT RECORD</span><h2>Add a patient</h2><p>Enter only information needed for care.</p></div><button id="close-patient-dialog" class="icon-button" type="button" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="patient-form">
+        <div class="form-grid">
+          <label class="field"><span>Patient ID <b class="required">*</b></span><input name="patient_id" required maxlength="64" placeholder="e.g. CL-1042"></label>
+          <label class="field"><span>Full name <b class="required">*</b></span><input name="name" required maxlength="120" autocomplete="off" placeholder="Patient name"></label>
+          <label class="field"><span>Age <b class="required">*</b></span><input name="age" type="number" min="0" max="120" required placeholder="Age in years"></label>
+          <label class="field"><span>Gender <b class="required">*</b></span><select name="gender" required><option value="">Select</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select></label>
+        </div>
+        <label class="field"><span>Relevant medical history <span class="optional">(optional)</span></span><textarea name="medical_history" rows="3" maxlength="2000" placeholder="Relevant history only"></textarea></label>
+        <p class="modal-privacy"><i data-lucide="shield-check"></i> Information is sent to the authenticated API and is not retained in browser storage.</p>
+        <p id="patient-form-error" class="notice notice-error hidden" role="alert"></p>
+        <div class="modal-actions"><button id="cancel-patient" class="button button-secondary" type="button">Cancel</button><button id="save-patient" class="button button-primary" type="submit">Save patient</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="patient-detail-dialog" class="modal patient-detail-modal">
+      <div class="modal-heading"><div><span class="eyebrow">PATIENT RECORD</span><h2 id="patient-detail-title">Patient details</h2><p id="patient-detail-subtitle">Examination history</p></div><button id="close-patient-detail" class="icon-button" type="button" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <div id="patient-detail-content"></div>
+    </dialog>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </body>
+</html>
